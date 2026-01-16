@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise Gift - Kejutan Istimewa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .title {
+            color: white;
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease;
+        }
+
+        .gift-box {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.1);
+        }
+
+        .box {
+            width: 200px;
+            height: 150px;
+            background: linear-gradient(145deg, #ff6b6b, #ee5a52);
+            border-radius: 10px;
+            position: absolute;
+            bottom: 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            animation: boxBounce 2s infinite;
+        }
+
+        .box::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 150px;
+            background: #ffd93d;
+        }
+
+        .box::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 30px;
+            background: #ffd93d;
+        }
+
+        .lid {
+            width: 220px;
+            height: 40px;
+            background: linear-gradient(145deg, #ff8787, #ff6b6b);
+            border-radius: 10px 10px 5px 5px;
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: all 0.5s ease;
+        }
+
+        .lid::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 20px solid #ffd93d;
+        }
+
+        .gift-box.opened .lid {
+            transform: translateY(-150px) rotateX(45deg);
+        }
+
+        .surprise-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            color: white;
+            font-size: 2em;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            z-index: -1;
+            white-space: nowrap;
+        }
+
+        .gift-box.opened .surprise-content {
+            transform: translate(-50%, -200%) scale(1);
+            opacity: 1;
+        }
+
+        .message {
+            color: white;
+            font-size: 1.2em;
+            margin-top: 280px;
+            opacity: 0;
+            animation: fadeIn 1s ease 1.5s forwards;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ffd93d;
+            position: absolute;
+            animation: confettiFall 3s linear infinite;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes boxBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 1s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .instruction {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1em;
+            margin-top: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Background particles */
+        .particle {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 6s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            25% {
+                transform: translateY(-50px) translateX(50px);
+            }
+            50% {
+                transform: translateY(-100px) translateX(-50px);
+            }
+            75% {
+                transform: translateY(-50px) translateX(-100px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background particles -->
+    <div class="particle" style="top: 10%; left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="top: 20%; left: 80%; animation-delay: 1s;"></div>
+    <div class="particle" style="top: 70%; left: 20%; animation-delay: 2s;"></div>
+    <div class="particle" style="top: 80%; left: 70%; animation-delay: 3s;"></div>
+
+    <div class="container">
+        <h1 class="title">TITID GIFT</h1>
+        
+        <div class="gift-box" id="giftBox">
+            <div class="lid"></div>
+            <div class="box"></div>
+            <div class="surprise-content" id="surpriseText">
+                🎉 Selamat! 🎉
+            </div>
+            
+            <!-- Sparkles -->
+            <div class="sparkle" style="top: 20px; left: 20px; animation-delay: 0s;"></div>
+            <div class="sparkle" style="top: 30px; right: 20px; animation-delay: 0.3s;"></div>
+            <div class="sparkle" style="bottom: 30px; left: 30px; animation-delay: 0.6s;"></div>
+            <div class="sparkle" style="bottom: 20px; right: 30px; animation-delay: 0.9s;"></div>
+        </div>
+        
+        <p class="instruction">👆 Klik titid untuk membuka!</p>
+        <p class="message" id="message">Semoga hari Anda penuh kebahagiaan! 🌟</p>
+    </div>
+
+    <script>
+        const giftBox = document.getElementById('giftBox');
+        const surpriseText = document.getElementById('surpriseText');
+        let isOpened = false;
+
+        giftBox.addEventListener('click', function() {
+            if (!isOpened) {
+                isOpened = true;
+                giftBox.classList.add('opened');
+                createConfetti();
+                
+                // Play sound effect (optional)
+                playSound();
+            }
+        });
+
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#ffd93d', '#6bcf7f', '#4d96ff', '#ff8fab'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 4000);
+                }, i * 50);
+            }
+        }
+
+        function playSound() {
+            // Optional: Add sound effect
+            // const audio = new Audio('celebration.mp3');
+            // audio.play();
+        }
+
+        // Add more interactive sparkles around cursor
+        document.addEventListener('mousemove', function(e) {
+            if (Math.random() > 0.9) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = e.clientX + 'px';
+                sparkle.style.top = e.clientY + 'px';
+                sparkle.style.position = 'fixed';
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
